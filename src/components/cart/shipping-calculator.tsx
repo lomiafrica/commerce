@@ -227,32 +227,7 @@ export function ShippingCalculator({
         </div>
 
         {/* Free Shipping Message */}
-        <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-md">
-          <p className="text-sm text-green-900 font-medium">{t('free')}</p>
-          <p className="text-sm text-green-700 mt-1">
-            {t('noShippingOptionsAvailable') ||
-              'No shipping options configured. Shipping is free.'}
-          </p>
-        </div>
-
-        {/* Additional Information */}
-        <div className="border-t pt-4 mt-4">
-          <div className="bg-gray-50 rounded-md p-5">
-            <div className="text-sm text-gray-700 leading-relaxed space-y-2">
-              <p>{t('shippingInfo')}</p>
-              <ul className="list-none space-y-1.5 mt-3">
-                <li className="flex items-start">
-                  <span className="mr-2">-</span>
-                  <span>{t('shippingInfoContact')}</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">-</span>
-                  <span>{t('shippingInfoPromoCode')}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <p className="text-sm text-gray-900 font-medium">{t('free')}</p>
       </div>
     );
   }
@@ -310,9 +285,6 @@ export function ShippingCalculator({
                 <span className="font-medium text-gray-900">
                   {t('freeShippingActive')}
                 </span>
-                <p className="text-sm text-gray-600 mt-1">
-                  {t('freeShippingActiveDescription')}
-                </p>
               </div>
             </div>
           </label>
@@ -364,25 +336,6 @@ export function ShippingCalculator({
           ))}
         </div>
       )}
-
-      {/* Additional Information */}
-      <div className="border-t pt-4 mt-4">
-        <div className="bg-gray-50 rounded-md p-5">
-          <div className="text-sm text-gray-700 leading-relaxed space-y-2">
-            <p>{t('shippingInfo')}</p>
-            <ul className="list-none space-y-1.5 mt-3">
-              <li className="flex items-start">
-                <span className="mr-2">-</span>
-                <span>{t('shippingInfoContact')}</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2">-</span>
-                <span>{t('shippingInfoPromoCode')}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

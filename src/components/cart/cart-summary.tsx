@@ -239,16 +239,6 @@ export function CartSummary({
           </div>
         </div>
 
-        {cartSummary.subtotal < 50 && (
-          <div className="bg-blue-50 border border-blue-200 rounded-md p-3 mb-4">
-            <p className="text-sm text-blue-800">
-              {t('addMoreForFreeShipping', {
-                amount: formatPrice(50 - cartSummary.subtotal, currency),
-              })}
-            </p>
-          </div>
-        )}
-
         {showCheckoutButton && (
           <Link href="/checkout" className="block mb-2 sm:mb-3">
             <Button className="w-full h-11 sm:h-12" size="lg">

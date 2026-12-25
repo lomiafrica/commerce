@@ -257,13 +257,6 @@ export function ProductFilters({
                 </svg>
               </button>
             </div>
-
-            {/* Product Count - Only show when > 1 */}
-            {filteredProducts.length > 1 && (
-              <span className="text-muted-foreground text-xs md:text-sm">
-                {filteredProducts.length} {t('productCount_plural')}
-              </span>
-            )}
           </div>
         </div>
 
@@ -295,9 +288,7 @@ export function ProductFilters({
                         }));
                       }}
                       className={`w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
-                        !filters.category
-                          ? 'bg-accent font-medium'
-                          : 'hover:bg-accent/50'
+                        !filters.category ? 'bg-accent' : 'hover:bg-accent/50'
                       }`}
                     >
                       {t('allCategories')}
@@ -320,7 +311,7 @@ export function ProductFilters({
                         }}
                         className={`w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
                           filters.category === cat
-                            ? 'bg-accent font-medium'
+                            ? 'bg-accent'
                             : 'hover:bg-accent/50'
                         }`}
                       >
@@ -347,9 +338,7 @@ export function ProductFilters({
                         }));
                       }}
                       className={`w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
-                        !filters.grammage
-                          ? 'bg-accent font-medium'
-                          : 'hover:bg-accent/50'
+                        !filters.grammage ? 'bg-accent' : 'hover:bg-accent/50'
                       }`}
                     >
                       {t('grammage.all')}
@@ -363,7 +352,7 @@ export function ProductFilters({
                         }}
                         className={`w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
                           filters.grammage === grammage
-                            ? 'bg-accent font-medium'
+                            ? 'bg-accent'
                             : 'hover:bg-accent/50'
                         }`}
                       >
@@ -390,9 +379,7 @@ export function ProductFilters({
                         }));
                       }}
                       className={`w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
-                        !filters.material
-                          ? 'bg-accent font-medium'
-                          : 'hover:bg-accent/50'
+                        !filters.material ? 'bg-accent' : 'hover:bg-accent/50'
                       }`}
                     >
                       {t('material.all')}
@@ -406,7 +393,7 @@ export function ProductFilters({
                         }}
                         className={`w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
                           filters.material === material
-                            ? 'bg-accent font-medium'
+                            ? 'bg-accent'
                             : 'hover:bg-accent/50'
                         }`}
                       >
@@ -500,7 +487,7 @@ export function ProductFilters({
                   }}
                   className={`w-full text-left px-3 py-3 text-sm rounded-md transition-colors ${
                     filters.sortBy === option
-                      ? 'bg-accent font-medium'
+                      ? 'bg-accent'
                       : 'hover:bg-accent/50'
                   }`}
                 >
@@ -557,7 +544,7 @@ export function ProductFilters({
                       setIsCategoryOpen(false);
                     }}
                     className={`w-full text-left px-4 py-2 text-sm hover:bg-accent transition-colors ${
-                      !filters.category ? 'bg-accent font-medium' : ''
+                      !filters.category ? 'bg-accent' : ''
                     }`}
                   >
                     {t('allCategories')}
@@ -578,7 +565,7 @@ export function ProductFilters({
                         setIsCategoryOpen(false);
                       }}
                       className={`w-full text-left px-4 py-2 text-sm hover:bg-accent transition-colors ${
-                        filters.category === cat ? 'bg-accent font-medium' : ''
+                        filters.category === cat ? 'bg-accent' : ''
                       }`}
                     >
                       {cat}
@@ -632,7 +619,7 @@ export function ProductFilters({
                       setIsGrammageOpen(false);
                     }}
                     className={`w-full text-left px-4 py-2 text-sm hover:bg-accent transition-colors ${
-                      !filters.grammage ? 'bg-accent font-medium' : ''
+                      !filters.grammage ? 'bg-accent' : ''
                     }`}
                   >
                     {t('grammage.all')}
@@ -646,9 +633,7 @@ export function ProductFilters({
                         setIsGrammageOpen(false);
                       }}
                       className={`w-full text-left px-4 py-2 text-sm hover:bg-accent transition-colors ${
-                        filters.grammage === grammage
-                          ? 'bg-accent font-medium'
-                          : ''
+                        filters.grammage === grammage ? 'bg-accent' : ''
                       }`}
                     >
                       {grammage} g/m²
@@ -698,7 +683,7 @@ export function ProductFilters({
                       setIsMaterialOpen(false);
                     }}
                     className={`w-full text-left px-4 py-2 text-sm hover:bg-accent transition-colors ${
-                      !filters.material ? 'bg-accent font-medium' : ''
+                      !filters.material ? 'bg-accent' : ''
                     }`}
                   >
                     {t('material.all')}
@@ -712,9 +697,7 @@ export function ProductFilters({
                         setIsMaterialOpen(false);
                       }}
                       className={`w-full text-left px-4 py-2 text-sm hover:bg-accent transition-colors ${
-                        filters.material === material
-                          ? 'bg-accent font-medium'
-                          : ''
+                        filters.material === material ? 'bg-accent' : ''
                       }`}
                     >
                       {material}
@@ -858,7 +841,7 @@ export function ProductFilters({
                       type="button"
                       onClick={() => handleSortChange(option)}
                       className={`w-full text-left px-4 py-2 text-sm hover:bg-accent transition-colors ${
-                        filters.sortBy === option ? 'bg-accent font-medium' : ''
+                        filters.sortBy === option ? 'bg-accent' : ''
                       }`}
                     >
                       {t(`sort.options.${option}`)}
@@ -869,13 +852,6 @@ export function ProductFilters({
             )}
           </div>
         </div>
-
-        {/* Product Count - Only show when > 1 */}
-        {filteredProducts.length > 1 && (
-          <span className="text-muted-foreground text-xs md:text-sm">
-            {filteredProducts.length} {t('productCount_plural')}
-          </span>
-        )}
       </div>
     </div>
   );

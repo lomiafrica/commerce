@@ -97,13 +97,12 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                     <div className="grid gap-1">
                       <h3 className="font-medium line-clamp-2 text-base sm:text-sm">
                         {item.product.name}
-                        {item.selectedVariant?.packSize && (
-                          <span className="text-muted-foreground font-normal">
-                            {' · '}
-                            {item.selectedVariant.name}
-                          </span>
-                        )}
                       </h3>
+                      {item.selectedVariant?.packSize && (
+                        <p className="text-sm sm:text-xs text-muted-foreground">
+                          {item.selectedVariant.name}
+                        </p>
+                      )}
                       {item.selectedVariant &&
                         !item.selectedVariant.packSize && (
                           <p className="text-sm sm:text-xs text-muted-foreground">
@@ -253,12 +252,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   )}
                 </span>
               </div>
-            ) : (
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{t('taxesIncluded')}</span>
-                <span className="text-gray-500 text-xs">0</span>
-              </div>
-            )}
+            ) : null}
             <div className="flex items-center justify-between font-semibold pt-2 border-t">
               <span>{t('total')}</span>
               <span>{formatPrice(summary.total, currency)}</span>

@@ -129,11 +129,8 @@ export function AboutClient({
           <h1 className="text-4xl sm:text-5xl font-medium text-foreground mt-8 mb-4">
             {t('title')}
           </h1>
-          <p className="text-lg sm:text-xl text-foreground/80 mb-3">
+          <p className="text-lg sm:text-xl text-foreground/80 mb-8">
             {t('subtitle')}
-          </p>
-          <p className="text-base sm:text-lg text-foreground/70 mb-8 max-w-2xl mx-auto">
-            {t('description')}
           </p>
         </div>
 
@@ -145,9 +142,6 @@ export function AboutClient({
               <h2 className="text-xl sm:text-2xl font-medium mb-4">
                 {t('whoWeAre.title')}
               </h2>
-              <h3 className="text-lg sm:text-xl font-medium mb-6 text-foreground/80">
-                {t('whoWeAre.subtitle')}
-              </h3>
               <p className="text-sm sm:text-lg leading-relaxed">
                 {t('whoWeAre.content')}
               </p>
@@ -162,9 +156,6 @@ export function AboutClient({
                 <h2 className="text-xl sm:text-2xl font-medium mb-4">
                   {t('b2b.title')}
                 </h2>
-                <h3 className="text-lg sm:text-xl font-medium mb-6 text-foreground/80">
-                  {t('b2b.subtitle')}
-                </h3>
                 <p className="text-sm sm:text-lg leading-relaxed mb-6">
                   {t('b2b.content')}
                 </p>
@@ -184,7 +175,7 @@ export function AboutClient({
                     className="inline-flex items-center text-primary hover:text-primary/80 font-medium group"
                   >
                     {t('b2b.cta')}
-                    <ArrowRight className="ml-2 h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -198,17 +189,11 @@ export function AboutClient({
               <h2 className="text-xl sm:text-2xl font-medium mb-4">
                 {t('production.title')}
               </h2>
-              <h3 className="text-lg sm:text-xl font-medium mb-6 text-foreground/80">
-                {t('production.subtitle')}
-              </h3>
               <p className="text-sm sm:text-lg leading-relaxed mb-6">
                 {t('production.content')}
               </p>
               <p className="text-sm sm:text-lg leading-relaxed mb-6">
                 {t('production.strength')}
-              </p>
-              <p className="text-sm sm:text-lg leading-relaxed mb-6">
-                Nous produisons des vêtements adaptés à tous types de projets :
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 {t

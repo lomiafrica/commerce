@@ -60,7 +60,7 @@ export default function PaymentSuccessPage() {
 
             {/* Order Info */}
             {(orderId || orderNumber) && isSuccess && (
-              <div className="mb-4 sm:mb-5 p-2.5 sm:p-3 bg-muted rounded-md border border-border text-left sm:text-center">
+              <div className="mb-4 sm:mb-5 p-2.5 sm:p-3 bg-muted rounded-md text-left sm:text-center">
                 {orderNumber && (
                   <div className="mb-1.5">
                     <p className="text-xs text-muted-foreground mb-0.5">
@@ -99,11 +99,6 @@ export default function PaymentSuccessPage() {
                 </Link>
               )}
             </div>
-
-            {/* Support Message */}
-            <p className="text-xs text-muted-foreground">
-              {t('support')}
-            </p>
           </div>
         </div>
       </div>

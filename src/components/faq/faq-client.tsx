@@ -86,9 +86,6 @@ export function FaqClient() {
           <h1 className="text-4xl sm:text-5xl font-medium text-foreground mb-4">
             {t('title')}
           </h1>
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            {t('subtitle')}
-          </p>
         </div>
 
         {/* FAQ Accordion */}
