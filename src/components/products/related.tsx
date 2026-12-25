@@ -29,9 +29,7 @@ export default function RelatedProducts({
   return (
     <div className="pb-12">
       <div className="flex flex-col items-start text-left mb-4">
-        <span className="text-sm font-medium text-gray-600 mb-1 uppercase tracking-wide">
-          {displayTitle}
-        </span>
+        <h2 className="text-lg font-medium text-gray-900">{displayTitle}</h2>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

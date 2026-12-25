@@ -41,7 +41,7 @@ export function CartItem({ item, showControls = true }: CartItemProps) {
               />
             ) : (
               <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                <span className="text-gray-400 text-xs">No image</span>
+                <span className="text-gray-400 text-xs">{t('noImage')}</span>
               </div>
             )}
           </div>
@@ -52,13 +52,13 @@ export function CartItem({ item, showControls = true }: CartItemProps) {
               className="text-sm font-medium text-gray-900 hover:text-blue-600 transition-colors line-clamp-2"
             >
               {item.product.name}
-              {item.selectedVariant?.packSize && (
-                <span className="text-gray-500 font-normal">
-                  {' · '}
-                  {item.selectedVariant.name}
-                </span>
-              )}
             </Link>
+
+            {item.selectedVariant?.packSize && (
+              <p className="text-xs text-gray-500 mt-1">
+                {item.selectedVariant.name}
+              </p>
+            )}
 
             {item.selectedVariant && !item.selectedVariant.packSize && (
               <p className="text-xs text-gray-500 mt-1">

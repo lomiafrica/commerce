@@ -540,37 +540,22 @@ export function ProductDetail({ product }: ProductDetailProps) {
                   );
                 })}
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
                 <span>
                   {capitalizeColorName(
                     selectedColor || product.colors[0]?.name || ''
                   )}
                 </span>
-                {product.grammage && (
-                  <>
-                    <span>•</span>
-                    <span>{product.grammage} g/m²</span>
-                  </>
-                )}
-                {product.material && (
-                  <>
-                    <span>•</span>
-                    <span>{product.material}</span>
-                  </>
-                )}
+                {product.grammage && <span>{product.grammage} g/m²</span>}
+                {product.material && <span>{product.material}</span>}
               </div>
             </div>
           )}
           {/* Product Specifications (Grammage & Material) - Only show if no colors */}
           {(!product.colors || product.colors.length <= 1) &&
             (product.grammage || product.material) && (
-              <div className="mb-6 flex flex-wrap items-center gap-2 text-sm text-gray-600">
-                {product.grammage && (
-                  <>
-                    <span>{product.grammage} g/m²</span>
-                    {product.material && <span>•</span>}
-                  </>
-                )}
+              <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
+                {product.grammage && <span>{product.grammage} g/m²</span>}
                 {product.material && <span>{product.material}</span>}
               </div>
             )}

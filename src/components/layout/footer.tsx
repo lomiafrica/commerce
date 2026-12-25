@@ -27,16 +27,14 @@ export function Footer() {
       <div className="py-4 sm:py-6 px-4 sm:px-6 md:px-0">
         <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center text-xs sm:text-sm text-foreground/70">
           {/* Copyright and links - left aligned on mobile */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-start gap-2 sm:gap-0 text-left">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-start gap-2 sm:gap-x-6 text-left">
             <span className="font-normal">{t('copyright')}</span>
-            <span className="hidden sm:inline mx-2">·</span>
             <Link
               href="/terms"
               className="font-normal hover:text-black transition-colors"
             >
               {t('terms')}
             </Link>
-            <span className="hidden sm:inline mx-2">·</span>
             <Link
               href="https://github.com/kysfactory/kysfactory"
               target="_blank"
@@ -45,7 +43,6 @@ export function Footer() {
             >
               {t('openSource')}
             </Link>
-            <span className="hidden sm:inline mx-2">·</span>
             <button
               onClick={handleLocaleSwitch}
               className="font-normal hover:text-black hover:underline transition-colors cursor-pointer text-left"

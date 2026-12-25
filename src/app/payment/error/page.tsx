@@ -48,7 +48,7 @@ export default function PaymentErrorPage() {
 
             {/* Order ID */}
             {orderId && (
-              <div className="mb-4 sm:mb-5 p-2.5 sm:p-3 bg-muted rounded-md border border-border">
+              <div className="mb-4 sm:mb-5 p-2.5 sm:p-3 bg-muted rounded-md">
                 <p className="text-xs text-muted-foreground mb-0.5">
                   {t('orderId')}
                 </p>
@@ -65,24 +65,12 @@ export default function PaymentErrorPage() {
                   {t('tryAgain')}
                 </Button>
               </Link>
-              <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                <Link href="/checkout" className="block w-full">
-                  <Button variant="outline" className="w-full">
-                    {t('backToCheckout')}
-                  </Button>
-                </Link>
-                <Link href="/" className="block w-full">
-                  <Button variant="outline" className="w-full">
-                    {t('continueShopping')}
-                  </Button>
-                </Link>
-              </div>
+              <Link href="/" className="block w-full">
+                <Button variant="outline" className="w-full">
+                  {t('continueShopping')}
+                </Button>
+              </Link>
             </div>
-
-            {/* Support Message */}
-            <p className="text-xs text-muted-foreground">
-              {t('support')}
-            </p>
           </div>
         </div>
       </div>
