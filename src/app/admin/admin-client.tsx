@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { supabase } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/label';
@@ -34,6 +33,23 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/lib/hooks/use-toast';
 import { useTranslations } from 'next-intl';
+
+async function adminRequest<T = unknown>(
+  body: Record<string, unknown>
+): Promise<{ status: number; data?: T; ok?: boolean; error?: string }> {
+  const res = await fetch('/api/admin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  let json: { data?: T; ok?: boolean; error?: string } = {};
+  try {
+    json = await res.json();
+  } catch {
+    json = {};
+  }
+  return { status: res.status, ...json };
+}
 
 interface Order {
   order_id: string;
@@ -87,9 +103,14 @@ export default function AdminClient() {
   const downloadCSV = async () => {
     try {
       setLoading(true);
-      const { data, error: fetchError } = await supabase.rpc(
-        'export_admin_orders_csv'
-      );
+      const exportRes = await adminRequest<Record<string, unknown>[]>({
+        action: 'export',
+      });
+      const data = exportRes.data;
+      const fetchError =
+        exportRes.status !== 200
+          ? { message: exportRes.error || 'Export failed' }
+          : null;
 
       if (fetchError) {
         error('Failed to export data', fetchError.message);
@@ -137,11 +158,13 @@ export default function AdminClient() {
 
   // Check authentication on mount
   useEffect(() => {
-    const authStatus = localStorage.getItem('admin_authenticated');
-    if (authStatus === 'true') {
-      setIsAuthenticated(true);
-      loadOrders();
-    }
+    localStorage.removeItem('admin_authenticated');
+    adminRequest({ action: 'session' }).then((res) => {
+      if (res.status === 200 && res.ok) {
+        setIsAuthenticated(true);
+        loadOrders();
+      }
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -156,12 +179,9 @@ export default function AdminClient() {
   const handleAuth = async () => {
     setAuthError('');
     try {
-      const { data, error: authError } = await supabase.rpc(
-        'verify_staff_pin',
-        {
-          p_pin: pin,
-        }
-      );
+      const authRes = await adminRequest({ action: 'verify', pin });
+      const authError = authRes.status >= 500 ? authRes : null;
+      const data = authRes.ok === true;
 
       if (authError) {
         setAuthError(t('auth.authFailed'));
@@ -170,7 +190,6 @@ export default function AdminClient() {
 
       if (data === true) {
         setIsAuthenticated(true);
-        localStorage.setItem('admin_authenticated', 'true');
         loadOrders();
       } else {
         setAuthError(t('auth.invalidPin'));
@@ -182,7 +201,7 @@ export default function AdminClient() {
 
   const handleLogout = () => {
     setIsAuthenticated(false);
-    localStorage.removeItem('admin_authenticated');
+    void adminRequest({ action: 'logout' });
     setPin('');
     setOrders([]);
   };
@@ -190,8 +209,17 @@ export default function AdminClient() {
   const loadOrders = async () => {
     setLoading(true);
     try {
-      const { data, error: fetchError } =
-        await supabase.rpc('get_admin_orders');
+      const ordersRes = await adminRequest<Order[]>({ action: 'orders' });
+      const data = ordersRes.data;
+      if (ordersRes.status === 401) {
+        setIsAuthenticated(false);
+        setOrders([]);
+        return;
+      }
+      const fetchError =
+        ordersRes.status !== 200
+          ? { message: ordersRes.error || 'Failed to load orders' }
+          : null;
       if (fetchError) {
         error('Failed to load orders', fetchError.message);
         console.error('Error loading orders:', fetchError);
@@ -214,12 +242,20 @@ export default function AdminClient() {
 
     setLoading(true);
     try {
-      const { data, error: searchError } = await supabase.rpc(
-        'search_admin_orders',
-        {
-          p_search_query: searchQuery.trim(),
-        }
-      );
+      const searchRes = await adminRequest<Order[]>({
+        action: 'search',
+        query: searchQuery.trim(),
+      });
+      const data = searchRes.data;
+      if (searchRes.status === 401) {
+        setIsAuthenticated(false);
+        setOrders([]);
+        return;
+      }
+      const searchError =
+        searchRes.status !== 200
+          ? { message: searchRes.error || 'Search failed' }
+          : null;
       if (searchError) {
         error('Failed to search orders', searchError.message);
         console.error('Error searching orders:', searchError);
